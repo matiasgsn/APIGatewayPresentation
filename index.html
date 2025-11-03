@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo do API Gateway</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="d-flex flex-column justify-content-center align-items-center" style="width: 100vw; height: 100vh;">
+        <h1>API Gateway</h1>
+        <form class="m-5" style="width: 50%;">
+            <div class="mb-3">
+                <label for="inputAPI" class="form-label">Link da API</label>
+                <input type="text" class="form-control" id="inputAPI" aria-describedby="inputAPI" value="https://07sp5br90d.execute-api.sa-east-1.amazonaws.com/dev" disabled>
+                <div id="inputAPI" class="form-text">Insira o link da API criada aqui</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="inputHTTP" class="form-label">Método HTTP</label>
+                <select id="inputHTTP" class="form-select" disabled aria-describedby="inputHTTP">
+                    <option selected value="POST">POST</option>
+                    <option value="GET">GET</option>
+                    <option value="PUT">PUT</option>
+                    <option value="DELETE">DELETE</option>
+                </select>
+                <div id="inputHTTP" class="form-text">Insira o método HTTP a ser usado na API aqui</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="inputValue" class="form-label">Valor</label>
+                <input type="text" class="form-control" id="inputValue" aria-describedby="inputValue">
+                <div id="inputValue" class="form-text">Insira o valor a ser enviado pra API aqui</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-submit">Enviar</button>
+        </form>
+
+        <div class="result-area alert alert-info w-75" role="alert">
+            > Os resultados da API aparecerão aqui.
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        const submitButton = document.querySelector(".btn-submit");
+        let resultArea = document.querySelector(".result-area")
+
+        submitButton.addEventListener('click', function (event) {
+            let inputAPI = document.querySelector("#inputAPI").value
+            let inputHTTP = document.querySelector("#inputHTTP").value
+            let inputValue = document.querySelector("#inputValue").value
+
+            console.log(inputValue)
+            event.preventDefault();
+            fetch(inputAPI, {
+                method: inputHTTP,
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ text: inputValue })
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Status: ${response.status}`);
+                    }
+                    let resp = response.json().then((data) => {
+                        console.log(data)
+                        resultArea.innerHTML += "<br>" + data
+                    });
+                })
+
+        })
+    </script>
+</body>
+</html>
